@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    overflow: auto;
+    overflow-x: hidden;
+}
+
+/* Sidebar */
+
+#navbar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(400px, 85vw);
+    background: white;
+    z-index: 20;
+    box-shadow: 3px 0 15px #0002;
+    overflow-y: auto;
+}
+
+/* Header */
+
+.nav-header {
+    height: 90px;
+    padding: 15px 20px;
+    background: #f8fafc;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-header img {
+    max-width: 180px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+#navbar-closer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 20px;
+    color: #64748b;
+    cursor: pointer;
+
+    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+#navbar-closer:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.08);
+    transform: translateX(-2px);
+}
+
+#navbar-closer:active {
+    transform: translateX(0) scale(0.95);
+}
+
+#navbar-closer:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+}
+
+/* Navigation */
+
+.nav-item,
+.nav-dropdown {
+    display: block;
+    padding: 18px 22px;
+    border-bottom: 1px solid #eee;
+
+    color: #334155;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-dropdown:hover {
+    background: #f8fafc;
+    color: #0284c7;
+}
+
+/* Dropdown */
+
+.nav-dropdown > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-dropdown > span::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #94a3b8;
+    transition: 0.2s;
+}
+
+.nav-dropdown.active > span::after {
+    background: #50ff67;
+    box-shadow: 0 0 0 4px #50ff6725;
+}
+
+.nav-dropdown ol {
+    display: none;
+    list-style: none;
+    padding: 12px 0 0 15px;
+}
+
+.nav-dropdown.active ol {
+    display: block;
+}
+
+.nav-dropdown li {
+    padding: 12px;
+    color: #64748b;
+    font-size: 15px;
+
+    transition: ease-in-out 0.17s;
+}
+
+.nav-dropdown li:hover {
+    color: #0284c7;
+    background: #e0f2fe;
+}
+
+/* Content Box */
+
+#content_box {
+    margin: 40px 80px 40px calc(min(400px, 85vw) + 40px);
+    transition: margin-left 0.23s ease-in-out;
+}
+
+#content_box.nav-closed {
+    margin-left: 80px;
+}
+
+/* Open Button */
+
+#navbar-open {
+    position: fixed;
+    top: 24px;
+    left: -5px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 72px;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    color: #64748b;
+    background: rgb(255, 255, 255);
+
+    cursor: pointer;
+
+    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+#navbar-open:hover {
+    color: #22c55e;
+    background: rgb(232, 255, 240);
+    transform: translateX(2px);
+}
+
+#navbar-open:active {
+    transform: translateX(0) scale(0.95);
+}
+
+#navbar-open:focus-visible {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+/* Existing content styles */
+
+.tro_para {
+    padding: 20px;
+    background-color: #649fff;
+    font-size: 36px;
+
+    color: #ffffff;
+}
+
+.S_imgLapPara {
+    padding: 20px;
+    background-color: #649fff;
+    font-size: 36px;
+
+    color: #ffffff;
+}
+
+.S_imgLapPara img {
+    height: 400px;
+    width: 550px;
+
+    position: relative;
+    left: -80px;
+    top: -40px;
+    float: left;
+}
+
+/* Responsive Image Carousel */
+
+.D_imgLapPara {
+    overflow: hidden;
+    /* Preserves the original 1350:300 proportions */
+}
+
+.D_imgLapPara .carrier {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    height: 100%;
+    width: max-content;
+}
+
+.D_imgLapPara img {
+    height: 100%;
+    width: auto;
+
+    flex: 0 0 auto;
+    object-fit: cover;
+    display: block;
+}

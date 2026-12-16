@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Assets/style.css">
+    <title>ECOM - Home</title>
+    <script src="../Scripts/code.js">
+        // processing-type js
+        /*
+            what has been imported:
+1. Document generator
+2. Templator
+        */
+    </script>
+</head>
+<body>
+    <button id="navbar-open" onclick="openNav()">▶</button>
+
+    <div id="navbar">
+        <header class="nav-header">
+            <img src="../Assets/Ecom_Logo.png" alt="ECOM">
+            <button id="navbar-closer" aria-label="Close menu" onclick="closeNav()">◀</button>
+        </header>
+
+        <nav>
+            <a href="#" class="nav-item">Home</a>
+            <a href="#" class="nav-item">About Us</a>
+
+            <div class="nav-dropdown" tabindex="0" role="button" aria-expanded="false">
+                <span>Products</span>
+                <ol>
+                    <li>Simulator Solution</li>
+                    <li>Power</li>
+                    <li>E & C</li>
+                    <li>Oil & Gas</li>
+                    <li>IT and Security</li>
+                </ol>
+            </div>
+
+            <a href="#" class="nav-item">Service</a>
+            <a href="#" class="nav-item">Contact Us</a>
+        </nav>
+    </div>
+
+    <div id="content_box">
+        <div class="D_imgLapPara" id="Target" style="height: 30vh;">
+            <div class="carrier">
+                <img src="../Assets/division-1779167468.jpg" alt="Image">
+                <img src="../Assets/division-1663408363..jpg" alt="Image">
+                <img src="../Assets/division-1687684304.jpg" alt="Image">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Manipulation
+        // @ts-check
+
+        const navbar = /** @type {HTMLElement | null} */ (
+            document.getElementById("navbar")
+        );
+
+        const contentBox = /** @type {HTMLElement | null} */ (
+            document.getElementById("content_box")
+        );
+
+        const dropdowns = /** @type {NodeListOf<HTMLElement>} */ (
+            document.querySelectorAll(".nav-dropdown")
+        );
+
+        dropdowns.forEach((dropdown) => {
+            function toggle() {
+                const active = dropdown.classList.toggle("active");
+                dropdown.setAttribute("aria-expanded", String(active));
+            }
+
+            dropdown.addEventListener("click", toggle);
+
+            dropdown.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggle();
+                }
+            });
+        });
+
+        /** @type {WeakMap<HTMLElement, { animation?: Animation, observer?: ResizeObserver, timer?: number }>} */
+        const carouselState = new WeakMap();
+
+        /**
+         * Dynamically animates stepped horizontal slides.
+         *
+         * @param {HTMLElement} Obj
+         * @param {number} to_show
+         * @param {number} [perTime=2000]
+         * @param {number} [snap_index=30]
+         * @returns {Animation | undefined}
+         */
+        function applyImageCarousel(Obj, to_show, perTime = 10000, snap_index = 30) {
+            if (!Obj) return;
+            /** @type {HTMLElement} */
+            const carrier = Obj.querySelector(".carrier");
+            
+            if (!carrier) return;
+
+            let state = carouselState.get(Obj);
+            if (!state) {
+                state = {};
+                carouselState.set(Obj, state);
+            }
+
+            function runCarousel() {
+
+                if (state && state.animation) { 
+                    state.animation.cancel();
+                }
+
+                Obj.style.aspectRatio = `${1.5 * to_show} / 1`;
+
+                
+                
+
+                // Remove previously generated clones.
+                carrier.querySelectorAll('[data-clone="true"]')
+                    .forEach(clone => clone.remove());
+
+                const originalSlides = /** @type {HTMLElement[]} */ (
+                    Array.from(carrier.children)
+                );
+
+                const originalCount = originalSlides.length;
+
+                if (originalCount <= 1) return;
+
+                // Clamp snap_index between 0 and 100.
+                const normalizedSnap =
+                    Math.max(0, Math.min(100, snap_index)) / 50;
+
+                // Clone the first slides.
+                const clones = [];
+
+                for (let i = 0; i < to_show; i++) {
+                    const clone_ = /** @type {HTMLElement} */ (
+                        originalSlides[i % originalCount].cloneNode(true)
+                    );
+                    clone_.dataset.clone = "true";
+
+                    clones.push(clone_);
+                }
+
+                carrier.append(...clones);
+
+                /** @type {HTMLElement[]} */
+                const slides = Array.from(carrier.children);
+
+                const totalImages = slides.length;
+
+                // Calculate slide dimensions from the actual container.
+                const containerWidth = Obj.clientWidth;
+                const containerHeight = Obj.clientHeight;
+                if (containerWidth === 0 || containerHeight === 0) return;
+
+                const slideSize = containerWidth / to_show;
+
+                slides.forEach(slide => {
+                    slide.style.width = `${slideSize}px`;
+                    slide.style.height = `${containerHeight}px`;
+                    slide.style.flex = "0 0 auto";
+                });
+
+                // Measure the actual distance between slides.
+                const rect0 = slides[0].getBoundingClientRect();
+                const rect1 = slides[1].getBoundingClientRect();
+
+                const measuredStep = rect1.left - rect0.left;
+
+                const slideWidth = measuredStep > 0 ? measuredStep : rect0.width;
+
+                const steps = totalImages - to_show;
+                const totalPhases = steps * 2;
+                const animationDur = perTime * steps;
+
+                /** @type {Keyframe[]} */
+                const keyframes = [
+                    {
+                        transform: "translateX(0px)",
+                        offset: 0
+                    }
+                ];
+
+                for (let i = 1; i <= steps; i++) {
+                    const prevPos = -slideWidth * (i - 1);
+                    const nextPos = -slideWidth * i;
+
+                    const holdEndOffset = (2 * i - normalizedSnap) / totalPhases;
+                    const moveEndOffset = (2 * i) / totalPhases;
+
+                    keyframes.push({
+                        transform: `translateX(${prevPos}px)`,
+                        offset: holdEndOffset
+                    });
+
+                    keyframes.push({
+                        transform: `translateX(${nextPos}px)`,
+                        offset: moveEndOffset
+                    });
+                }
+
+                const anim = carrier.animate(keyframes, {
+                    duration: animationDur,
+                    easing: "linear",
+                    iterations: Infinity
+                });
+
+                if (state) {
+                    state.animation = anim;
+                }
+
+                return anim;
+            }
+            /**
+             * Pauses the carousel while hovered and resumes when the cursor leaves.
+             */
+            function applyCarouselHoverStop() {
+                if (!carrier || carrier.dataset.hoverStopBound === "true") {
+                    return;
+                }
+
+                carrier.dataset.hoverStopBound = "true";
+
+                carrier.addEventListener("mouseenter", () => {
+                    state?.animation?.pause();
+                });
+
+                carrier.addEventListener("mouseleave", () => {
+                    state?.animation?.play();
+                });
+            }
+
+            const firstAnim = runCarousel();
+            applyCarouselHoverStop();
+
+            // Attach ResizeObserver once per element so it's a one-time plug.
+            if (!state.observer) {
+                state.observer = new ResizeObserver(() => {
+                    window.clearTimeout(state.timer);
+                    state.timer = window.setTimeout(() => {
+                        runCarousel();
+                    }, 80);
+                });
+                state.observer.observe(Obj);
+            }
+
+            return firstAnim;
+        }
+
+        // One-time plug on target (or swap to querySelectorAll(".D_imgLapPara") for multiple).
+        const target = /** @type {HTMLElement | null} */ (
+            document.getElementById("Target")
+        );
+        applyImageCarousel(target, 2, 2000, 30);
+
+        // Navbar functions.
+        function closeNav() {
+            if (!navbar) return;
+
+            navbar.style.transition = "transform 0.23s ease-in-out";
+            navbar.style.transform = "translateX(-100%)";
+
+            contentBox?.classList.add("nav-closed");
+        }
+
+        function openNav() {
+            if (!navbar) return;
+
+            navbar.style.transition = "transform 0.23s ease-in-out";
+            navbar.style.transform = "translateX(0)";
+
+            contentBox?.classList.remove("nav-closed");
+        }
+    </script>
+</body>
+</html>
