@@ -44,12 +44,8 @@
     </div>
 
     <div id="content_box">
-        <div class="D_imgLapPara" id="Target" style="height: 30vh;">
-            <div class="carrier">
-                <img src="../Assets/division-1779167468.jpg" alt="Image">
-                <img src="../Assets/division-1663408363..jpg" alt="Image">
-                <img src="../Assets/division-1687684304.jpg" alt="Image">
-            </div>
+        <div class="image_s_txt">
+            
         </div>
     </div>
 
@@ -85,6 +81,17 @@
             });
         });
 
+        function strap_images()
+        {   
+             /** @type {NodeListOf<HTMLElement>} */
+            const targets = document.querySelectorAll(".D_imgLapPara");
+            targets.forEach((target) => {
+                target.innerHTML = target.innerHTML.replace(
+                    /#_#([a-zA-Z0-9_-]+)/g, 
+                    '<img src="$1" alt="$1">');
+            })
+        }
+        strap_images()
         /** @type {WeakMap<HTMLElement, { animation?: Animation, observer?: ResizeObserver, timer?: number }>} */
         const carouselState = new WeakMap();
 

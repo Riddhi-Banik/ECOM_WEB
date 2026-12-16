@@ -6,13 +6,13 @@
 const templates = new Map([
     ["tro_para_block", 
         `
-        <div class="tro_para">
+        <div class="tro_para" {{attr}}>
             <p>{{slot1}}</p>
         </div>
         `],
     ["Static_img_lap_para_block", 
         `
-        <div class="S_imgLapPara">
+        <div class="S_imgLapPara" {{attr}}>
             {{slot1}}
             <p>{{slot2}}</p>
         </div>
@@ -20,9 +20,18 @@ const templates = new Map([
     ],
     ["Dynamic_img_lap_para_block",
         `
-        <div class="D_imgLapPara">
-            {{slot1}}
+        <div class="D_imgLapPara" {{attr}}>
+            {{slot1}} 
         </div>
+        `
+    ],
+    [
+        "Image_sided_text",
+        `
+        <div class="image_s_txt" {{attr}}>
+            {{slot1}}
+            <p>{{slot2}}</p>
+        <div>
         `
     ]
 ])
