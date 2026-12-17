@@ -240,3 +240,36 @@ body {
     object-fit: cover;
     display: block;
 }
+
+.image_s_txt 
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.image_s_txt img
+{
+    height: 100%;
+    width: auto;
+
+    flex: 0 0 auto;
+    object-fit: cover;
+    display: block;
+    height: 400px;
+    width: 600px;
+}
+.image_s_txt p
+{
+    font-size: 28px;
+    box-sizing: border-box;
+    display: block;
+    background-color: rgb(245 245 245);
+    height: 400px;
+    width: 700px;
+    padding: 20px;
+}
+.image_s_txt > *
+{
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(51, 51, 51, 0.5);
+}

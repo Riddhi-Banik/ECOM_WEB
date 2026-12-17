@@ -8,11 +8,12 @@
     <script src="../Scripts/code.js">
         // processing-type js
         /*
-            what has been imported:
-1. Document generator
-2. Templator
+        what has been imported:
+            1. Document generator
+            2. Templator
         */
     </script>
+    
 </head>
 <body>
     <button id="navbar-open" onclick="openNav()">▶</button>
@@ -24,7 +25,7 @@
         </header>
 
         <nav>
-            <a href="#" class="nav-item">Home</a>
+            <a href="#" class="nav-item" onclick="setTemplate('home')">Home</a>
             <a href="#" class="nav-item">About Us</a>
 
             <div class="nav-dropdown" tabindex="0" role="button" aria-expanded="false">
@@ -44,14 +45,50 @@
     </div>
 
     <div id="content_box">
-        <div class="image_s_txt">
-            
-        </div>
+        
     </div>
 
     <script>
+
         // DOM Manipulation
         // @ts-check
+
+        /**
+         * Loads a template file and renders it inside content_box.
+         * @param {string} filename
+         */
+        async function setTemplate(filename)
+        {
+            const contentBox = document.querySelector("#content_box");
+
+            if (!contentBox) return;
+
+            try {
+                // Automatically append .txt if omitted.
+                const file = filename.endsWith(".txt")
+                    ? filename
+                    : `${filename}.txt`;
+
+                const response = await fetch(`./Data/${encodeURIComponent(file)}`);
+
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${file}: ${response.status}`);
+                }
+
+                const data = await response.text();
+
+                // Generate and inject HTML.
+                contentBox.innerHTML = Templator(data);
+
+            }
+            catch (error) {
+                console.error("Template loading error:", error);
+                contentBox.innerHTML = `
+                    <p>Unable to load this page.</p>
+                `;
+            }
+        }
+        setTemplate("home");
 
         const navbar = /** @type {HTMLElement | null} */ (
             document.getElementById("navbar")
