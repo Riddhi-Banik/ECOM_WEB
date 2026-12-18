@@ -2,37 +2,37 @@
 {
     "1": {
         "tro_para_block": {
-            "attr": "id=\"welcome\"",
+            "attr": "",
             "slot1": "Welcome to ECOM!"
         }
     },
 
     "2": {
         "Image_sided_text": {
-            "attr": "id=\"about-section\"",
-            "slot1": "<img src=\"../Assets/Ecom_Logo.png\" alt=\"ECOM Logo\">",
+            "attr": "",
+            "slot1": "",
             "slot2": "We provide reliable industrial solutions across multiple sectors."
         }
     },
 
     "3": {
         "Static_img_lap_para_block": {
-            "attr": "id=\"services\"",
-            "slot1": "<img src=\"../Assets/product1.png\" alt=\"Our Products\">",
+            "attr": "",
+            "slot1": "#_#/division-1779167468.jpg",
             "slot2": "Explore our wide range of products and services."
         }
     },
 
     "4": {
         "Dynamic_img_lap_para_block": {
-            "attr": "id=\"Target\"",
-            "slot1": "<div class=\"carrier\"><img src=\"../Assets/slide1.jpg\"><img src=\"../Assets/slide2.jpg\"><img src=\"../Assets/slide3.jpg\"></div>"
+            "attr": "",
+            "slot1": ""
         }
     },
 
     "5": {
         "tro_para_block": {
-            "attr": "id=\"contact\"",
+            "attr": "",
             "slot1": "Contact us to learn more about our solutions."
         }
     }

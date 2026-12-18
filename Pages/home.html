@@ -53,43 +53,6 @@
         // DOM Manipulation
         // @ts-check
 
-        /**
-         * Loads a template file and renders it inside content_box.
-         * @param {string} filename
-         */
-        async function setTemplate(filename)
-        {
-            const contentBox = document.querySelector("#content_box");
-
-            if (!contentBox) return;
-
-            try {
-                // Automatically append .txt if omitted.
-                const file = filename.endsWith(".txt")
-                    ? filename
-                    : `${filename}.txt`;
-
-                const response = await fetch(`./Data/${encodeURIComponent(file)}`);
-
-                if (!response.ok) {
-                    throw new Error(`Failed to load ${file}: ${response.status}`);
-                }
-
-                const data = await response.text();
-
-                // Generate and inject HTML.
-                contentBox.innerHTML = Templator(data);
-
-            }
-            catch (error) {
-                console.error("Template loading error:", error);
-                contentBox.innerHTML = `
-                    <p>Unable to load this page.</p>
-                `;
-            }
-        }
-        setTemplate("home");
-
         const navbar = /** @type {HTMLElement | null} */ (
             document.getElementById("navbar")
         );
@@ -108,27 +71,22 @@
                 dropdown.setAttribute("aria-expanded", String(active));
             }
 
-            dropdown.addEventListener("click", toggle);
-
-            dropdown.addEventListener("keydown", (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    toggle();
-                }
-            });
-        });
-
-        function strap_images()
-        {   
-             /** @type {NodeListOf<HTMLElement>} */
-            const targets = document.querySelectorAll(".D_imgLapPara");
-            targets.forEach((target) => {
-                target.innerHTML = target.innerHTML.replace(
-                    /#_#([a-zA-Z0-9_-]+)/g, 
-                    '<img src="$1" alt="$1">');
-            })
-        }
-        strap_images()
+            dropdown.addEventListener("click", toggle);});
+        
+        /**
+         * Processes an HTML string to extract or strip image elements.
+         *
+         * @param {string} HtmlStr - The raw HTML string to process.
+         * @returns {string} The modified HTML string.
+         */
+        function strap_images(HtmlStr)
+        {   const imgRegex = /#_#(\/?[^\s"'\\:*?<>|]+\.[a-zA-Z0-9]+)/g;
+            return HtmlStr.replace(
+                imgRegex, 
+                '<img src="../Assets$1" alt="$1">'
+            );
+        }    
+        
         /** @type {WeakMap<HTMLElement, { animation?: Animation, observer?: ResizeObserver, timer?: number }>} */
         const carouselState = new WeakMap();
 
@@ -161,9 +119,6 @@
                 }
 
                 Obj.style.aspectRatio = `${1.5 * to_show} / 1`;
-
-                
-                
 
                 // Remove previously generated clones.
                 carrier.querySelectorAll('[data-clone="true"]')
@@ -299,11 +254,35 @@
             return firstAnim;
         }
 
-        // One-time plug on target (or swap to querySelectorAll(".D_imgLapPara") for multiple).
-        const target = /** @type {HTMLElement | null} */ (
-            document.getElementById("Target")
-        );
-        applyImageCarousel(target, 2, 2000, 30);
+        /** 
+        * @async
+        * @param {string} url - The URL of the template to load.
+        * @returns {Promise<void>} A promise that resolves once the template is set.
+        */
+        async function setTemplate(url = "home.txt") {            
+            const cont = document.querySelector("#content_box");
+           
+            url = url.endsWith(".txt") ? url : `${url}.txt`;
+            
+            const response = await fetch(`Data/${url}`);
+            if (!response.ok) {
+                throw new Error(`Failed to import file: ${response.status}`);
+            }
+
+            const rawText = await response.text();
+            const htmlData = strap_images(Templator(rawText));
+
+            cont.innerHTML = "";
+            cont.insertAdjacentHTML("beforeend", htmlData);
+
+            // post html initializers
+            {
+                const targets = document.querySelectorAll(".D_imgLapPara");
+                targets.forEach((target) => applyImageCarousel(target, 2, 2000, 30))
+            }
+        }
+
+        setTemplate();
 
         // Navbar functions.
         function closeNav() {

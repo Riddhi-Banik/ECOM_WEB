@@ -29,7 +29,9 @@ const templates = new Map([
         "Dynamic_img_lap_para_block",
         `
         <div class="D_imgLapPara" {{{attr}}}>
-            {{{slot1}}}
+            <div class="carrier">
+                {{{slot1}}}
+            </div>
         </div>
         `
     ],
