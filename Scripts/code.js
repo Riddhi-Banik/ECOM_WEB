@@ -7,9 +7,9 @@
  */
 const templates = new Map([
     [
-        "tro_para_block",
+        "content_para_block",
         `
-        <div class="tro_para" {{{attr}}}>
+        <div class="content_para" {{{attr}}}>
             <p>{{slot1}}</p>
         </div>
         `

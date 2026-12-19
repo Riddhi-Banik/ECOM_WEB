@@ -1,7 +1,7 @@
 
 {
     "1": {
-        "tro_para_block": {
+        "content_para_block": {
             "attr": "",
             "slot1": "Welcome to ECOM!"
         }
@@ -10,7 +10,7 @@
     "2": {
         "Image_sided_text": {
             "attr": "",
-            "slot1": "",
+            "slot1": "#_#/division-1779167468.jpg",
             "slot2": "We provide reliable industrial solutions across multiple sectors."
         }
     },
@@ -26,12 +26,12 @@
     "4": {
         "Dynamic_img_lap_para_block": {
             "attr": "",
-            "slot1": ""
+            "slot1": "#_#/division-1779167468.jpg #_#/division-1687684304.jpg #_#/division-1663408363..jpg "
         }
     },
 
     "5": {
-        "tro_para_block": {
+        "content_para_block": {
             "attr": "",
             "slot1": "Contact us to learn more about our solutions."
         }
